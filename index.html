@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wyprzedaż świąteczna · LadyinRed Biżuteria</title>
+<meta name="description" content="Ręcznie robione świąteczne kolczyki z modeliny, prawie o połowę taniej. Wyprzedaż do 21 grudnia.">
+<meta property="og:title" content="Wyprzedaż świąteczna · LadyinRed Biżuteria">
+<meta property="og:description" content="Ręcznie robione świąteczne kolczyki, prawie o połowę taniej. Do 21 grudnia.">
+<style>
+  :root { --red:#a5162b; --red-dark:#7d0f20; --ink:#2b1a1c; --muted:#7a6466; --bg:#fbf6f2; --card:#fff; --line:#eadfd8; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:64px; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  header.hero { background:var(--red); color:#fff; text-align:center; padding:36px 20px 28px; }
+  .marka { font-family:Georgia,"Times New Roman",serif; font-style:italic; font-size:18px; opacity:.9; margin:0 0 6px; }
+  .hero h1 { font-family:Georgia,"Times New Roman",serif; font-size:clamp(30px,7vw,46px); margin:0 0 8px; line-height:1.1; }
+  .hero .lead { font-size:17px; margin:0 auto; max-width:560px; line-height:1.45; }
+  .termin { display:inline-block; margin-top:14px; background:#fff; color:var(--red); font-weight:700; padding:7px 16px; border-radius:999px; }
+  .jak { max-width:760px; margin:20px auto 0; padding:0 16px; }
+  .jak ol { background:var(--card); border:1px solid var(--line); border-radius:14px; margin:0; padding:16px 16px 16px 36px; line-height:1.6; }
+  .jak p { color:var(--muted); font-size:14px; margin:10px 4px 0; line-height:1.5; }
+  nav { position:sticky; top:0; z-index:5; background:rgba(251,246,242,.96); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); margin-top:20px; }
+  nav .pasek { display:flex; gap:8px; overflow-x:auto; padding:10px 12px; scrollbar-width:none; max-width:1100px; margin:0 auto; }
+  nav .pasek::-webkit-scrollbar { display:none; }
+  nav a { flex:none; text-decoration:none; color:var(--red-dark); border:1px solid var(--red); border-radius:999px; padding:6px 12px; font-size:14px; white-space:nowrap; }
+  main { max-width:1100px; margin:0 auto; padding:8px 12px 40px; }
+  section { padding-top:18px; }
+  h2 { font-family:Georgia,"Times New Roman",serif; font-size:24px; margin:10px 4px 12px; display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+  h2 .od { font-family:system-ui,sans-serif; font-size:14px; font-weight:600; color:#fff; background:var(--red); padding:3px 10px; border-radius:999px; }
+  .siatka { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  @media (min-width:700px) { .siatka { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; } }
+  @media (min-width:1000px) { .siatka { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+  .karta { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+  .foto { all:unset; cursor:zoom-in; position:relative; display:block; aspect-ratio:3/4; background:#eee; }
+  .foto img { width:100%; height:100%; object-fit:cover; display:block; }
+  .nr { position:absolute; top:8px; left:8px; background:var(--red); color:#fff; font-weight:800; font-size:18px; min-width:34px; height:34px; border-radius:50%; display:grid; place-items:center; box-shadow:0 2px 6px rgba(0,0,0,.3); }
+  .pas { position:absolute; inset:auto 0 42% 0; background:rgba(43,26,28,.85); color:#fff; text-align:center; font-weight:800; letter-spacing:2px; text-transform:uppercase; padding:8px; }
+  .sprzedana .foto img { filter:grayscale(1) opacity(.55); }
+  .info { padding:10px 12px 14px; display:flex; flex-direction:column; flex:1; }
+  .info h3 { font-size:16px; margin:0 0 2px; }
+  .opis { color:var(--muted); font-size:13px; margin:0 0 6px; min-height:1.3em; }
+  .szt { align-self:flex-start; font-size:12px; font-weight:700; color:var(--red-dark); background:#f6e3e5; border-radius:999px; padding:2px 9px; margin:0 0 6px; }
+  .cena { margin:auto 0 10px; font-size:15px; }
+  .cena s { color:var(--muted); }
+  .cena strong { color:var(--red); font-size:20px; margin-left:4px; }
+  .chce { width:100%; border:0; border-radius:10px; background:var(--red); color:#fff; font-size:16px; font-weight:700; padding:12px; cursor:pointer; }
+  .chce:active { background:var(--red-dark); }
+  .hint { font-size:12px; color:var(--muted); margin:6px 0 0; text-align:center; }
+  .sold-btn { display:block; text-align:center; padding:12px; border-radius:10px; background:#e6dcd8; color:var(--muted); font-weight:700; }
+  footer { text-align:center; color:var(--muted); font-size:14px; padding:24px 16px 48px; line-height:1.6; }
+  footer a { color:var(--red); }
+  #toast { position:fixed; left:50%; bottom:24px; transform:translate(-50%,30px); opacity:0; background:var(--ink); color:#fff; padding:14px 18px; border-radius:12px; font-size:15px; text-align:center; max-width:90vw; transition:.25s; z-index:20; pointer-events:none; }
+  #toast.on { opacity:1; transform:translate(-50%,0); }
+  #lb { position:fixed; inset:0; background:rgba(0,0,0,.9); display:none; align-items:center; justify-content:center; z-index:30; cursor:zoom-out; }
+  #lb.on { display:flex; }
+  #lb img { max-width:96vw; max-height:92vh; border-radius:8px; }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <p class="marka">LadyinRed Biżuteria</p>
+    <h1>Świąteczna wyprzedaż</h1>
+    <p class="lead">Ręcznie robione kolczyki z modeliny, prawie o połowę taniej. Większość wzorów mam tylko w jednej parze: kto pierwszy, ten lepszy.</p>
+    <span class="termin">Tylko do 21 grudnia</span>
+  </header>
+
+  <div class="jak">
+    <ol>
+      <li>Kliknij <b>„Chcę ten”</b> pod wybranymi kolczykami.</li>
+      <li>Nazwa, np. <b>„Bombki 3”</b>, skopiuje się sama i otworzy się rozmowa ze mną na Instagramie.</li>
+      <li>Wklej ją w wiadomość i wyślij. Resztę ustalimy w wiadomości.</li>
+    </ol>
+    <p>Wysyłam InPostem. Zamówienia do 21 grudnia, żeby paczka zdążyła przed świętami. Koszt wysyłki i płatność ustalamy w wiadomości.</p>
+  </div>
+
+  <nav><div class="pasek">
+      <a href="#bombki">Bombki</a>
+      <a href="#choinki-duze">Choinki duże</a>
+      <a href="#choinki-male">Choinki małe</a>
+      <a href="#iskrzace-gwiazdki">Iskrzące gwiazdki</a>
+      <a href="#iskrzace-gwiazdki-potrojne">Iskrzące gwiazdki potrójne</a>
+      <a href="#laski-cukrowe">Laski cukrowe</a>
+      <a href="#ostrokrzew">Ostrokrzew</a>
+      <a href="#pierniczki-domki">Pierniczki domki</a>
+      <a href="#pierniczki-ludziki-duze">Pierniczki ludziki duże</a>
+      <a href="#pierniczki-ludziki-male">Pierniczki ludziki małe</a>
+      <a href="#pierniczki-serca">Pierniczki serca</a>
+      <a href="#prezenty">Prezenty</a>
+      <a href="#sniezynki">Śnieżynki</a>
+      <a href="#welniane-sploty">Wełniane sploty</a>
+      <a href="#zestaw-2-par-mini-sztyftow">Zestaw 2 par mini sztyftów</a>
+      <a href="#zestaw-3-par-mini-sztyftow">Zestaw 3 par mini sztyftów</a>
+      <a href="#czapka-i-rekawiczki">Czapka i rękawiczki</a>
+      <a href="#swiateczne-postacie">Świąteczne postacie</a>
+  </div></nav>
+
+  <main>
+    <section id="bombki">
+      <h2>Bombki <span class="od">20 zł</span></h2>
+      <div class="siatka">
+      <article class="karta">
+        <button class="foto" data-full="img/bombki-1.jpg" aria-label="Powiększ zdjęcie: Bombki 1">
+          <img src="img/bombki-1.jpg" alt="Bombki 1: biała z brokatem" loading="lazy">
+          <span class="nr">1</span>
+          
+        </button>
+        <div class="info">
+          <h3>Bombki 1</h3>
+          <p class="opis">biała z brokatem</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Bombki 1">Chcę ten</button><p class="hint">albo napisz: <b>Bombki 1</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/bombki-2.jpg" aria-label="Powiększ zdjęcie: Bombki 2">
+          <img src="img/bombki-2.jpg" alt="Bombki 2: biała ze złotą gwiazdką" loading="lazy">
+          <span class="nr">2</span>
+          
+        </button>
+        <div class="info">
+          <h3>Bombki 2</h3>
+          <p class="opis">biała ze złotą gwiazdką</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Bombki 2">Chcę ten</button><p class="hint">albo napisz: <b>Bombki 2</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/bombki-3.jpg" aria-label="Powiększ zdjęcie: Bombki 3">
+          <img src="img/bombki-3.jpg" alt="Bombki 3: biała ze srebrną gwiazdką" loading="lazy">
+          <span class="nr">3</span>
+          
+        </button>
+        <div class="info">
+          <h3>Bombki 3</h3>
+          <p class="opis">biała ze srebrną gwiazdką</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Bombki 3">Chcę ten</button><p class="hint">albo napisz: <b>Bombki 3</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/bombki-4.jpg" aria-label="Powiększ zdjęcie: Bombki 4">
+          <img src="img/bombki-4.jpg" alt="Bombki 4: kropla, fiolet" loading="lazy">
+          <span class="nr">4</span>
+          
+        </button>
+        <div class="info">
+          <h3>Bombki 4</h3>
+          <p class="opis">kropla, fiolet</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Bombki 4">Chcę ten</button><p class="hint">albo napisz: <b>Bombki 4</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/bombki-5.jpg" aria-label="Powiększ zdjęcie: Bombki 5">
+          <img src="img/bombki-5.jpg" alt="Bombki 5: kropla, fiolet (wersja 2)" loading="lazy">
+          <span class="nr">5</span>
+          
+        </button>
+        <div class="info">
+          <h3>Bombki 5</h3>
+          <p class="opis">kropla, fiolet (wersja 2)</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Bombki 5">Chcę ten</button><p class="hint">albo napisz: <b>Bombki 5</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/bombki-6.jpg" aria-label="Powiększ zdjęcie: Bombki 6">
+          <img src="img/bombki-6.jpg" alt="Bombki 6: porcelanowa" loading="lazy">
+          <span class="nr">6</span>
+          
+        </button>
+        <div class="info">
+          <h3>Bombki 6</h3>
+          <p class="opis">porcelanowa</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Bombki 6">Chcę ten</button><p class="hint">albo napisz: <b>Bombki 6</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/bombki-7.jpg" aria-label="Powiększ zdjęcie: Bombki 7">
+          <img src="img/bombki-7.jpg" alt="Bombki 7: różowa" loading="lazy">
+          <span class="nr">7</span>
+          
+        </button>
+        <div class="info">
+          <h3>Bombki 7</h3>
+          <p class="opis">różowa</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Bombki 7">Chcę ten</button><p class="hint">albo napisz: <b>Bombki 7</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/bombki-8.jpg" aria-label="Powiększ zdjęcie: Bombki 8">
+          <img src="img/bombki-8.jpg" alt="Bombki 8: zielona z ornamentem" loading="lazy">
+          <span class="nr">8</span>
+          
+        </button>
+        <div class="info">
+          <h3>Bombki 8</h3>
+          <p class="opis">zielona z ornamentem</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Bombki 8">Chcę ten</button><p class="hint">albo napisz: <b>Bombki 8</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/bombki-9.jpg" aria-label="Powiększ zdjęcie: Bombki 9">
+          <img src="img/bombki-9.jpg" alt="Bombki 9: zielona z gwiazdką" loading="lazy">
+          <span class="nr">9</span>
+          
+        </button>
+        <div class="info">
+          <h3>Bombki 9</h3>
+          <p class="opis">zielona z gwiazdką</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Bombki 9">Chcę ten</button><p class="hint">albo napisz: <b>Bombki 9</b></p>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section id="choinki-duze">
+      <h2>Choinki duże <span class="od">30 zł</span></h2>
+      <div class="siatka">
+      <article class="karta">
+        <button class="foto" data-full="img/choinki-duze-1.jpg" aria-label="Powiększ zdjęcie: Choinki duże 1">
+          <img src="img/choinki-duze-1.jpg" alt="Choinki duże 1: z koniczynkami, sztyfty" loading="lazy">
+          <span class="nr">1</span>
+          
+        </button>
+        <div class="info">
+          <h3>Choinki duże 1</h3>
+          <p class="opis">z koniczynkami, sztyfty</p>
+          <p class="cena"><s>45 zł</s> <strong>30 zł</strong></p>
+          <button class="chce" data-kod="Choinki duże 1">Chcę ten</button><p class="hint">albo napisz: <b>Choinki duże 1</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/choinki-duze-2.jpg" aria-label="Powiększ zdjęcie: Choinki duże 2">
+          <img src="img/choinki-duze-2.jpg" alt="Choinki duże 2: z cekinami" loading="lazy">
+          <span class="nr">2</span>
+          
+        </button>
+        <div class="info">
+          <h3>Choinki duże 2</h3>
+          <p class="opis">z cekinami</p>
+          <p class="cena"><s>45 zł</s> <strong>30 zł</strong></p>
+          <button class="chce" data-kod="Choinki duże 2">Chcę ten</button><p class="hint">albo napisz: <b>Choinki duże 2</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/choinki-duze-3.jpg" aria-label="Powiększ zdjęcie: Choinki duże 3">
+          <img src="img/choinki-duze-3.jpg" alt="Choinki duże 3: z czerwonym brokatem" loading="lazy">
+          <span class="nr">3</span>
+          
+        </button>
+        <div class="info">
+          <h3>Choinki duże 3</h3>
+          <p class="opis">z czerwonym brokatem</p>
+          <p class="cena"><s>45 zł</s> <strong>30 zł</strong></p>
+          <button class="chce" data-kod="Choinki duże 3">Chcę ten</button><p class="hint">albo napisz: <b>Choinki duże 3</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/choinki-duze-4.jpg" aria-label="Powiększ zdjęcie: Choinki duże 4">
+          <img src="img/choinki-duze-4.jpg" alt="Choinki duże 4: z grejpfrutem" loading="lazy">
+          <span class="nr">4</span>
+          
+        </button>
+        <div class="info">
+          <h3>Choinki duże 4</h3>
+          <p class="opis">z grejpfrutem</p>
+          <p class="cena"><s>45 zł</s> <strong>30 zł</strong></p>
+          <button class="chce" data-kod="Choinki duże 4">Chcę ten</button><p class="hint">albo napisz: <b>Choinki duże 4</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/choinki-duze-5.jpg" aria-label="Powiększ zdjęcie: Choinki duże 5">
+          <img src="img/choinki-duze-5.jpg" alt="Choinki duże 5: z kuleczkami" loading="lazy">
+          <span class="nr">5</span>
+          
+        </button>
+        <div class="info">
+          <h3>Choinki duże 5</h3>
+          <p class="opis">z kuleczkami</p>
+          <p class="cena"><s>45 zł</s> <strong>30 zł</strong></p>
+          <button class="chce" data-kod="Choinki duże 5">Chcę ten</button><p class="hint">albo napisz: <b>Choinki duże 5</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/choinki-duze-6.jpg" aria-label="Powiększ zdjęcie: Choinki duże 6">
+          <img src="img/choinki-duze-6.jpg" alt="Choinki duże 6: ze śniegiem" loading="lazy">
+          <span class="nr">6</span>
+          
+        </button>
+        <div class="info">
+          <h3>Choinki duże 6</h3>
+          <p class="opis">ze śniegiem</p>
+          <p class="cena"><s>45 zł</s> <strong>30 zł</strong></p>
+          <button class="chce" data-kod="Choinki duże 6">Chcę ten</button><p class="hint">albo napisz: <b>Choinki duże 6</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/choinki-duze-7.jpg" aria-label="Powiększ zdjęcie: Choinki duże 7">
+          <img src="img/choinki-duze-7.jpg" alt="Choinki duże 7: 3D, wersja srebrna" loading="lazy">
+          <span class="nr">7</span>
+          
+        </button>
+        <div class="info">
+          <h3>Choinki duże 7</h3>
+          <p class="opis">3D, wersja srebrna</p>
+          <p class="cena"><s>45 zł</s> <strong>30 zł</strong></p>
+          <button class="chce" data-kod="Choinki duże 7">Chcę ten</button><p class="hint">albo napisz: <b>Choinki duże 7</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/choinki-duze-8.jpg" aria-label="Powiększ zdjęcie: Choinki duże 8">
+          <img src="img/choinki-duze-8.jpg" alt="Choinki duże 8: 3D, wersja złota" loading="lazy">
+          <span class="nr">8</span>
+          
+        </button>
+        <div class="info">
+          <h3>Choinki duże 8</h3>
+          <p class="opis">3D, wersja złota</p>
+          <p class="cena"><s>45 zł</s> <strong>30 zł</strong></p>
+          <button class="chce" data-kod="Choinki duże 8">Chcę ten</button><p class="hint">albo napisz: <b>Choinki duże 8</b></p>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section id="choinki-male">
+      <h2>Choinki małe <span class="od">20 zł</span></h2>
+      <div class="siatka">
+      <article class="karta">
+        <button class="foto" data-full="img/choinki-male-1.jpg" aria-label="Powiększ zdjęcie: Choinki małe 1">
+          <img src="img/choinki-male-1.jpg" alt="Choinki małe 1: mini" loading="lazy">
+          <span class="nr">1</span>
+          
+        </button>
+        <div class="info">
+          <h3>Choinki małe 1</h3>
+          <p class="opis">mini</p>
+          <p class="cena"><s>30 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Choinki małe 1">Chcę ten</button><p class="hint">albo napisz: <b>Choinki małe 1</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/choinki-male-2.jpg" aria-label="Powiększ zdjęcie: Choinki małe 2">
+          <img src="img/choinki-male-2.jpg" alt="Choinki małe 2: mini" loading="lazy">
+          <span class="nr">2</span>
+          
+        </button>
+        <div class="info">
+          <h3>Choinki małe 2</h3>
+          <p class="opis">mini</p>
+          <p class="cena"><s>30 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Choinki małe 2">Chcę ten</button><p class="hint">albo napisz: <b>Choinki małe 2</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/choinki-male-3.jpg" aria-label="Powiększ zdjęcie: Choinki małe 3">
+          <img src="img/choinki-male-3.jpg" alt="Choinki małe 3: mini" loading="lazy">
+          <span class="nr">3</span>
+          
+        </button>
+        <div class="info">
+          <h3>Choinki małe 3</h3>
+          <p class="opis">mini</p>
+          <p class="cena"><s>30 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Choinki małe 3">Chcę ten</button><p class="hint">albo napisz: <b>Choinki małe 3</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/choinki-male-4.jpg" aria-label="Powiększ zdjęcie: Choinki małe 4">
+          <img src="img/choinki-male-4.jpg" alt="Choinki małe 4: mini" loading="lazy">
+          <span class="nr">4</span>
+          
+        </button>
+        <div class="info">
+          <h3>Choinki małe 4</h3>
+          <p class="opis">mini</p>
+          <p class="cena"><s>30 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Choinki małe 4">Chcę ten</button><p class="hint">albo napisz: <b>Choinki małe 4</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/choinki-male-5.jpg" aria-label="Powiększ zdjęcie: Choinki małe 5">
+          <img src="img/choinki-male-5.jpg" alt="Choinki małe 5: mini" loading="lazy">
+          <span class="nr">5</span>
+          
+        </button>
+        <div class="info">
+          <h3>Choinki małe 5</h3>
+          <p class="opis">mini</p>
+          <p class="cena"><s>30 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Choinki małe 5">Chcę ten</button><p class="hint">albo napisz: <b>Choinki małe 5</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/choinki-male-6.jpg" aria-label="Powiększ zdjęcie: Choinki małe 6">
+          <img src="img/choinki-male-6.jpg" alt="Choinki małe 6: mini" loading="lazy">
+          <span class="nr">6</span>
+          
+        </button>
+        <div class="info">
+          <h3>Choinki małe 6</h3>
+          <p class="opis">mini</p>
+          <p class="cena"><s>30 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Choinki małe 6">Chcę ten</button><p class="hint">albo napisz: <b>Choinki małe 6</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/choinki-male-7.jpg" aria-label="Powiększ zdjęcie: Choinki małe 7">
+          <img src="img/choinki-male-7.jpg" alt="Choinki małe 7: mini" loading="lazy">
+          <span class="nr">7</span>
+          
+        </button>
+        <div class="info">
+          <h3>Choinki małe 7</h3>
+          <p class="opis">mini</p>
+          <p class="cena"><s>30 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Choinki małe 7">Chcę ten</button><p class="hint">albo napisz: <b>Choinki małe 7</b></p>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section id="iskrzace-gwiazdki">
+      <h2>Iskrzące gwiazdki <span class="od">od 15 zł</span></h2>
+      <div class="siatka">
+      <article class="karta">
+        <button class="foto" data-full="img/iskrzace-gwiazdki-1.jpg" aria-label="Powiększ zdjęcie: Iskrzące gwiazdki 1">
+          <img src="img/iskrzace-gwiazdki-1.jpg" alt="Iskrzące gwiazdki 1: sztyfty, srebrne" loading="lazy">
+          <span class="nr">1</span>
+          
+        </button>
+        <div class="info">
+          <h3>Iskrzące gwiazdki 1</h3>
+          <p class="opis">sztyfty, srebrne</p>
+          <p class="cena"><s>30 zł</s> <strong>15 zł</strong></p>
+          <button class="chce" data-kod="Iskrzące gwiazdki 1">Chcę ten</button><p class="hint">albo napisz: <b>Iskrzące gwiazdki 1</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/iskrzace-gwiazdki-2.jpg" aria-label="Powiększ zdjęcie: Iskrzące gwiazdki 2">
+          <img src="img/iskrzace-gwiazdki-2.jpg" alt="Iskrzące gwiazdki 2: sztyfty, srebrne na czarnej bazie" loading="lazy">
+          <span class="nr">2</span>
+          
+        </button>
+        <div class="info">
+          <h3>Iskrzące gwiazdki 2</h3>
+          <p class="opis">sztyfty, srebrne na czarnej bazie</p>
+          <p class="cena"><s>30 zł</s> <strong>15 zł</strong></p>
+          <button class="chce" data-kod="Iskrzące gwiazdki 2">Chcę ten</button><p class="hint">albo napisz: <b>Iskrzące gwiazdki 2</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/iskrzace-gwiazdki-3.jpg" aria-label="Powiększ zdjęcie: Iskrzące gwiazdki 3">
+          <img src="img/iskrzace-gwiazdki-3.jpg" alt="Iskrzące gwiazdki 3: sztyfty, złote" loading="lazy">
+          <span class="nr">3</span>
+          
+        </button>
+        <div class="info">
+          <h3>Iskrzące gwiazdki 3</h3>
+          <p class="opis">sztyfty, złote</p>
+          <p class="cena"><s>30 zł</s> <strong>15 zł</strong></p>
+          <button class="chce" data-kod="Iskrzące gwiazdki 3">Chcę ten</button><p class="hint">albo napisz: <b>Iskrzące gwiazdki 3</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/iskrzace-gwiazdki-4.jpg" aria-label="Powiększ zdjęcie: Iskrzące gwiazdki 4">
+          <img src="img/iskrzace-gwiazdki-4.jpg" alt="Iskrzące gwiazdki 4: sztyfty, czerwone" loading="lazy">
+          <span class="nr">4</span>
+          
+        </button>
+        <div class="info">
+          <h3>Iskrzące gwiazdki 4</h3>
+          <p class="opis">sztyfty, czerwone</p>
+          <p class="cena"><s>30 zł</s> <strong>15 zł</strong></p>
+          <button class="chce" data-kod="Iskrzące gwiazdki 4">Chcę ten</button><p class="hint">albo napisz: <b>Iskrzące gwiazdki 4</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/iskrzace-gwiazdki-5.jpg" aria-label="Powiększ zdjęcie: Iskrzące gwiazdki 5">
+          <img src="img/iskrzace-gwiazdki-5.jpg" alt="Iskrzące gwiazdki 5: sztyfty, bordowe" loading="lazy">
+          <span class="nr">5</span>
+          
+        </button>
+        <div class="info">
+          <h3>Iskrzące gwiazdki 5</h3>
+          <p class="opis">sztyfty, bordowe</p>
+          <p class="cena"><s>30 zł</s> <strong>15 zł</strong></p>
+          <button class="chce" data-kod="Iskrzące gwiazdki 5">Chcę ten</button><p class="hint">albo napisz: <b>Iskrzące gwiazdki 5</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/iskrzace-gwiazdki-6.jpg" aria-label="Powiększ zdjęcie: Iskrzące gwiazdki 6">
+          <img src="img/iskrzace-gwiazdki-6.jpg" alt="Iskrzące gwiazdki 6: sztyfty, różowo-fioletowe" loading="lazy">
+          <span class="nr">6</span>
+          
+        </button>
+        <div class="info">
+          <h3>Iskrzące gwiazdki 6</h3>
+          <p class="opis">sztyfty, różowo-fioletowe</p>
+          <p class="cena"><s>30 zł</s> <strong>15 zł</strong></p>
+          <button class="chce" data-kod="Iskrzące gwiazdki 6">Chcę ten</button><p class="hint">albo napisz: <b>Iskrzące gwiazdki 6</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/iskrzace-gwiazdki-7.jpg" aria-label="Powiększ zdjęcie: Iskrzące gwiazdki 7">
+          <img src="img/iskrzace-gwiazdki-7.jpg" alt="Iskrzące gwiazdki 7: wiszące, czerwone" loading="lazy">
+          <span class="nr">7</span>
+          
+        </button>
+        <div class="info">
+          <h3>Iskrzące gwiazdki 7</h3>
+          <p class="opis">wiszące, czerwone</p>
+          <p class="cena"><s>40 zł</s> <strong>30 zł</strong></p>
+          <button class="chce" data-kod="Iskrzące gwiazdki 7">Chcę ten</button><p class="hint">albo napisz: <b>Iskrzące gwiazdki 7</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/iskrzace-gwiazdki-8.jpg" aria-label="Powiększ zdjęcie: Iskrzące gwiazdki 8">
+          <img src="img/iskrzace-gwiazdki-8.jpg" alt="Iskrzące gwiazdki 8: wiszące, brokat szampański" loading="lazy">
+          <span class="nr">8</span>
+          
+        </button>
+        <div class="info">
+          <h3>Iskrzące gwiazdki 8</h3>
+          <p class="opis">wiszące, brokat szampański</p>
+          <p class="cena"><s>40 zł</s> <strong>30 zł</strong></p>
+          <button class="chce" data-kod="Iskrzące gwiazdki 8">Chcę ten</button><p class="hint">albo napisz: <b>Iskrzące gwiazdki 8</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/iskrzace-gwiazdki-9.jpg" aria-label="Powiększ zdjęcie: Iskrzące gwiazdki 9">
+          <img src="img/iskrzace-gwiazdki-9.jpg" alt="Iskrzące gwiazdki 9: wiszące, brokat zielony" loading="lazy">
+          <span class="nr">9</span>
+          
+        </button>
+        <div class="info">
+          <h3>Iskrzące gwiazdki 9</h3>
+          <p class="opis">wiszące, brokat zielony</p>
+          <p class="cena"><s>40 zł</s> <strong>30 zł</strong></p>
+          <button class="chce" data-kod="Iskrzące gwiazdki 9">Chcę ten</button><p class="hint">albo napisz: <b>Iskrzące gwiazdki 9</b></p>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section id="iskrzace-gwiazdki-potrojne">
+      <h2>Iskrzące gwiazdki potrójne <span class="od">35 zł</span></h2>
+      <div class="siatka">
+      <article class="karta">
+        <button class="foto" data-full="img/iskrzace-gwiazdki-potrojne-1.jpg" aria-label="Powiększ zdjęcie: Iskrzące gwiazdki potrójne 1">
+          <img src="img/iskrzace-gwiazdki-potrojne-1.jpg" alt="Iskrzące gwiazdki potrójne 1: niebieskie" loading="lazy">
+          <span class="nr">1</span>
+          
+        </button>
+        <div class="info">
+          <h3>Iskrzące gwiazdki potrójne 1</h3>
+          <p class="opis">niebieskie</p>
+          <p class="cena"><s>70 zł</s> <strong>35 zł</strong></p>
+          <button class="chce" data-kod="Iskrzące gwiazdki potrójne 1">Chcę ten</button><p class="hint">albo napisz: <b>Iskrzące gwiazdki potrójne 1</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/iskrzace-gwiazdki-potrojne-2.jpg" aria-label="Powiększ zdjęcie: Iskrzące gwiazdki potrójne 2">
+          <img src="img/iskrzace-gwiazdki-potrojne-2.jpg" alt="Iskrzące gwiazdki potrójne 2: granatowo-srebrne" loading="lazy">
+          <span class="nr">2</span>
+          
+        </button>
+        <div class="info">
+          <h3>Iskrzące gwiazdki potrójne 2</h3>
+          <p class="opis">granatowo-srebrne</p>
+          <p class="cena"><s>70 zł</s> <strong>35 zł</strong></p>
+          <button class="chce" data-kod="Iskrzące gwiazdki potrójne 2">Chcę ten</button><p class="hint">albo napisz: <b>Iskrzące gwiazdki potrójne 2</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/iskrzace-gwiazdki-potrojne-3.jpg" aria-label="Powiększ zdjęcie: Iskrzące gwiazdki potrójne 3">
+          <img src="img/iskrzace-gwiazdki-potrojne-3.jpg" alt="Iskrzące gwiazdki potrójne 3: złote" loading="lazy">
+          <span class="nr">3</span>
+          
+        </button>
+        <div class="info">
+          <h3>Iskrzące gwiazdki potrójne 3</h3>
+          <p class="opis">złote</p>
+          <p class="cena"><s>70 zł</s> <strong>35 zł</strong></p>
+          <button class="chce" data-kod="Iskrzące gwiazdki potrójne 3">Chcę ten</button><p class="hint">albo napisz: <b>Iskrzące gwiazdki potrójne 3</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/iskrzace-gwiazdki-potrojne-4.jpg" aria-label="Powiększ zdjęcie: Iskrzące gwiazdki potrójne 4">
+          <img src="img/iskrzace-gwiazdki-potrojne-4.jpg" alt="Iskrzące gwiazdki potrójne 4: czerwone" loading="lazy">
+          <span class="nr">4</span>
+          
+        </button>
+        <div class="info">
+          <h3>Iskrzące gwiazdki potrójne 4</h3>
+          <p class="opis">czerwone</p>
+          <p class="cena"><s>70 zł</s> <strong>35 zł</strong></p>
+          <button class="chce" data-kod="Iskrzące gwiazdki potrójne 4">Chcę ten</button><p class="hint">albo napisz: <b>Iskrzące gwiazdki potrójne 4</b></p>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section id="laski-cukrowe">
+      <h2>Laski cukrowe <span class="od">25 zł</span></h2>
+      <div class="siatka">
+      <article class="karta">
+        <button class="foto" data-full="img/laski-cukrowe-1.jpg" aria-label="Powiększ zdjęcie: Laski cukrowe 1">
+          <img src="img/laski-cukrowe-1.jpg" alt="Laski cukrowe 1: wiszące, zielone" loading="lazy">
+          <span class="nr">1</span>
+          
+        </button>
+        <div class="info">
+          <h3>Laski cukrowe 1</h3>
+          <p class="opis">wiszące, zielone</p><span class="szt">Zostały 2 pary</span>
+          <p class="cena"><s>40 zł</s> <strong>25 zł</strong></p>
+          <button class="chce" data-kod="Laski cukrowe 1">Chcę ten</button><p class="hint">albo napisz: <b>Laski cukrowe 1</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/laski-cukrowe-2.jpg" aria-label="Powiększ zdjęcie: Laski cukrowe 2">
+          <img src="img/laski-cukrowe-2.jpg" alt="Laski cukrowe 2: większe koła, zielone" loading="lazy">
+          <span class="nr">2</span>
+          
+        </button>
+        <div class="info">
+          <h3>Laski cukrowe 2</h3>
+          <p class="opis">większe koła, zielone</p>
+          <p class="cena"><s>40 zł</s> <strong>25 zł</strong></p>
+          <button class="chce" data-kod="Laski cukrowe 2">Chcę ten</button><p class="hint">albo napisz: <b>Laski cukrowe 2</b></p>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section id="ostrokrzew">
+      <h2>Ostrokrzew <span class="od">25 zł</span></h2>
+      <div class="siatka">
+      <article class="karta">
+        <button class="foto" data-full="img/ostrokrzew-1.jpg" aria-label="Powiększ zdjęcie: Ostrokrzew 1">
+          <img src="img/ostrokrzew-1.jpg" alt="Ostrokrzew 1: płaski, sztyfty" loading="lazy">
+          <span class="nr">1</span>
+          
+        </button>
+        <div class="info">
+          <h3>Ostrokrzew 1</h3>
+          <p class="opis">płaski, sztyfty</p>
+          <p class="cena"><s>40 zł</s> <strong>25 zł</strong></p>
+          <button class="chce" data-kod="Ostrokrzew 1">Chcę ten</button><p class="hint">albo napisz: <b>Ostrokrzew 1</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/ostrokrzew-2.jpg" aria-label="Powiększ zdjęcie: Ostrokrzew 2">
+          <img src="img/ostrokrzew-2.jpg" alt="Ostrokrzew 2: płaski, wiszący" loading="lazy">
+          <span class="nr">2</span>
+          
+        </button>
+        <div class="info">
+          <h3>Ostrokrzew 2</h3>
+          <p class="opis">płaski, wiszący</p>
+          <p class="cena"><s>40 zł</s> <strong>25 zł</strong></p>
+          <button class="chce" data-kod="Ostrokrzew 2">Chcę ten</button><p class="hint">albo napisz: <b>Ostrokrzew 2</b></p>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section id="pierniczki-domki">
+      <h2>Pierniczki domki <span class="od">15 zł</span></h2>
+      <div class="siatka">
+      <article class="karta">
+        <button class="foto" data-full="img/pierniczki-domki-1.jpg" aria-label="Powiększ zdjęcie: Pierniczki domki 1">
+          <img src="img/pierniczki-domki-1.jpg" alt="Pierniczki domki 1: wiszące" loading="lazy">
+          <span class="nr">1</span>
+          
+        </button>
+        <div class="info">
+          <h3>Pierniczki domki 1</h3>
+          <p class="opis">wiszące</p>
+          <p class="cena"><s>30 zł</s> <strong>15 zł</strong></p>
+          <button class="chce" data-kod="Pierniczki domki 1">Chcę ten</button><p class="hint">albo napisz: <b>Pierniczki domki 1</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/pierniczki-domki-2.jpg" aria-label="Powiększ zdjęcie: Pierniczki domki 2">
+          <img src="img/pierniczki-domki-2.jpg" alt="Pierniczki domki 2: sztyfty" loading="lazy">
+          <span class="nr">2</span>
+          
+        </button>
+        <div class="info">
+          <h3>Pierniczki domki 2</h3>
+          <p class="opis">sztyfty</p>
+          <p class="cena"><s>30 zł</s> <strong>15 zł</strong></p>
+          <button class="chce" data-kod="Pierniczki domki 2">Chcę ten</button><p class="hint">albo napisz: <b>Pierniczki domki 2</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/pierniczki-domki-3.jpg" aria-label="Powiększ zdjęcie: Pierniczki domki 3">
+          <img src="img/pierniczki-domki-3.jpg" alt="Pierniczki domki 3: sztyfty, ciemniejsze" loading="lazy">
+          <span class="nr">3</span>
+          
+        </button>
+        <div class="info">
+          <h3>Pierniczki domki 3</h3>
+          <p class="opis">sztyfty, ciemniejsze</p>
+          <p class="cena"><s>30 zł</s> <strong>15 zł</strong></p>
+          <button class="chce" data-kod="Pierniczki domki 3">Chcę ten</button><p class="hint">albo napisz: <b>Pierniczki domki 3</b></p>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section id="pierniczki-ludziki-duze">
+      <h2>Pierniczki ludziki duże <span class="od">20 zł</span></h2>
+      <div class="siatka">
+      <article class="karta">
+        <button class="foto" data-full="img/pierniczki-ludziki-duze-1.jpg" aria-label="Powiększ zdjęcie: Pierniczki ludziki duże 1">
+          <img src="img/pierniczki-ludziki-duze-1.jpg" alt="Pierniczki ludziki duże 1: duży ludzik" loading="lazy">
+          <span class="nr">1</span>
+          
+        </button>
+        <div class="info">
+          <h3>Pierniczki ludziki duże 1</h3>
+          <p class="opis">duży ludzik</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Pierniczki ludziki duże 1">Chcę ten</button><p class="hint">albo napisz: <b>Pierniczki ludziki duże 1</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/pierniczki-ludziki-duze-2.jpg" aria-label="Powiększ zdjęcie: Pierniczki ludziki duże 2">
+          <img src="img/pierniczki-ludziki-duze-2.jpg" alt="Pierniczki ludziki duże 2: duży ludzik" loading="lazy">
+          <span class="nr">2</span>
+          
+        </button>
+        <div class="info">
+          <h3>Pierniczki ludziki duże 2</h3>
+          <p class="opis">duży ludzik</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Pierniczki ludziki duże 2">Chcę ten</button><p class="hint">albo napisz: <b>Pierniczki ludziki duże 2</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/pierniczki-ludziki-duze-3.jpg" aria-label="Powiększ zdjęcie: Pierniczki ludziki duże 3">
+          <img src="img/pierniczki-ludziki-duze-3.jpg" alt="Pierniczki ludziki duże 3: duży ludzik" loading="lazy">
+          <span class="nr">3</span>
+          
+        </button>
+        <div class="info">
+          <h3>Pierniczki ludziki duże 3</h3>
+          <p class="opis">duży ludzik</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Pierniczki ludziki duże 3">Chcę ten</button><p class="hint">albo napisz: <b>Pierniczki ludziki duże 3</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/pierniczki-ludziki-duze-4.jpg" aria-label="Powiększ zdjęcie: Pierniczki ludziki duże 4">
+          <img src="img/pierniczki-ludziki-duze-4.jpg" alt="Pierniczki ludziki duże 4: duży ludzik" loading="lazy">
+          <span class="nr">4</span>
+          
+        </button>
+        <div class="info">
+          <h3>Pierniczki ludziki duże 4</h3>
+          <p class="opis">duży ludzik</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Pierniczki ludziki duże 4">Chcę ten</button><p class="hint">albo napisz: <b>Pierniczki ludziki duże 4</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/pierniczki-ludziki-duze-5.jpg" aria-label="Powiększ zdjęcie: Pierniczki ludziki duże 5">
+          <img src="img/pierniczki-ludziki-duze-5.jpg" alt="Pierniczki ludziki duże 5: jasne, ze złotym biglem" loading="lazy">
+          <span class="nr">5</span>
+          
+        </button>
+        <div class="info">
+          <h3>Pierniczki ludziki duże 5</h3>
+          <p class="opis">jasne, ze złotym biglem</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Pierniczki ludziki duże 5">Chcę ten</button><p class="hint">albo napisz: <b>Pierniczki ludziki duże 5</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/pierniczki-ludziki-duze-6.jpg" aria-label="Powiększ zdjęcie: Pierniczki ludziki duże 6">
+          <img src="img/pierniczki-ludziki-duze-6.jpg" alt="Pierniczki ludziki duże 6: jasne, ze srebrnym biglem" loading="lazy">
+          <span class="nr">6</span>
+          
+        </button>
+        <div class="info">
+          <h3>Pierniczki ludziki duże 6</h3>
+          <p class="opis">jasne, ze srebrnym biglem</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Pierniczki ludziki duże 6">Chcę ten</button><p class="hint">albo napisz: <b>Pierniczki ludziki duże 6</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/pierniczki-ludziki-duze-7.jpg" aria-label="Powiększ zdjęcie: Pierniczki ludziki duże 7">
+          <img src="img/pierniczki-ludziki-duze-7.jpg" alt="Pierniczki ludziki duże 7: jasne, z serduszkiem" loading="lazy">
+          <span class="nr">7</span>
+          
+        </button>
+        <div class="info">
+          <h3>Pierniczki ludziki duże 7</h3>
+          <p class="opis">jasne, z serduszkiem</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Pierniczki ludziki duże 7">Chcę ten</button><p class="hint">albo napisz: <b>Pierniczki ludziki duże 7</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/pierniczki-ludziki-duze-8.jpg" aria-label="Powiększ zdjęcie: Pierniczki ludziki duże 8">
+          <img src="img/pierniczki-ludziki-duze-8.jpg" alt="Pierniczki ludziki duże 8: potrójne ludziki" loading="lazy">
+          <span class="nr">8</span>
+          
+        </button>
+        <div class="info">
+          <h3>Pierniczki ludziki duże 8</h3>
+          <p class="opis">potrójne ludziki</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Pierniczki ludziki duże 8">Chcę ten</button><p class="hint">albo napisz: <b>Pierniczki ludziki duże 8</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/pierniczki-ludziki-duze-9.jpg" aria-label="Powiększ zdjęcie: Pierniczki ludziki duże 9">
+          <img src="img/pierniczki-ludziki-duze-9.jpg" alt="Pierniczki ludziki duże 9: potrójne ludziki" loading="lazy">
+          <span class="nr">9</span>
+          
+        </button>
+        <div class="info">
+          <h3>Pierniczki ludziki duże 9</h3>
+          <p class="opis">potrójne ludziki</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Pierniczki ludziki duże 9">Chcę ten</button><p class="hint">albo napisz: <b>Pierniczki ludziki duże 9</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/pierniczki-ludziki-duze-10.jpg" aria-label="Powiększ zdjęcie: Pierniczki ludziki duże 10">
+          <img src="img/pierniczki-ludziki-duze-10.jpg" alt="Pierniczki ludziki duże 10: potrójne ludziki" loading="lazy">
+          <span class="nr">10</span>
+          
+        </button>
+        <div class="info">
+          <h3>Pierniczki ludziki duże 10</h3>
+          <p class="opis">potrójne ludziki</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Pierniczki ludziki duże 10">Chcę ten</button><p class="hint">albo napisz: <b>Pierniczki ludziki duże 10</b></p>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section id="pierniczki-ludziki-male">
+      <h2>Pierniczki ludziki małe <span class="od">15 zł</span></h2>
+      <div class="siatka">
+      <article class="karta">
+        <button class="foto" data-full="img/pierniczki-ludziki-male-1.jpg" aria-label="Powiększ zdjęcie: Pierniczki ludziki małe 1">
+          <img src="img/pierniczki-ludziki-male-1.jpg" alt="Pierniczki ludziki małe 1: mini, jasne" loading="lazy">
+          <span class="nr">1</span>
+          
+        </button>
+        <div class="info">
+          <h3>Pierniczki ludziki małe 1</h3>
+          <p class="opis">mini, jasne</p>
+          <p class="cena"><s>30 zł</s> <strong>15 zł</strong></p>
+          <button class="chce" data-kod="Pierniczki ludziki małe 1">Chcę ten</button><p class="hint">albo napisz: <b>Pierniczki ludziki małe 1</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/pierniczki-ludziki-male-2.jpg" aria-label="Powiększ zdjęcie: Pierniczki ludziki małe 2">
+          <img src="img/pierniczki-ludziki-male-2.jpg" alt="Pierniczki ludziki małe 2: mini, gładkie, bez oczu" loading="lazy">
+          <span class="nr">2</span>
+          
+        </button>
+        <div class="info">
+          <h3>Pierniczki ludziki małe 2</h3>
+          <p class="opis">mini, gładkie, bez oczu</p><span class="szt">Zostały 2 pary</span>
+          <p class="cena"><s>30 zł</s> <strong>15 zł</strong></p>
+          <button class="chce" data-kod="Pierniczki ludziki małe 2">Chcę ten</button><p class="hint">albo napisz: <b>Pierniczki ludziki małe 2</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/pierniczki-ludziki-male-3.jpg" aria-label="Powiększ zdjęcie: Pierniczki ludziki małe 3">
+          <img src="img/pierniczki-ludziki-male-3.jpg" alt="Pierniczki ludziki małe 3: mini, ciemne" loading="lazy">
+          <span class="nr">3</span>
+          
+        </button>
+        <div class="info">
+          <h3>Pierniczki ludziki małe 3</h3>
+          <p class="opis">mini, ciemne</p><span class="szt">Zostały 4 pary</span>
+          <p class="cena"><s>30 zł</s> <strong>15 zł</strong></p>
+          <button class="chce" data-kod="Pierniczki ludziki małe 3">Chcę ten</button><p class="hint">albo napisz: <b>Pierniczki ludziki małe 3</b></p>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section id="pierniczki-serca">
+      <h2>Pierniczki serca <span class="od">od 15 zł</span></h2>
+      <div class="siatka">
+      <article class="karta">
+        <button class="foto" data-full="img/pierniczki-serca-1.jpg" aria-label="Powiększ zdjęcie: Pierniczki serca 1">
+          <img src="img/pierniczki-serca-1.jpg" alt="Pierniczki serca 1: zestaw serduszek z lukrem" loading="lazy">
+          <span class="nr">1</span>
+          
+        </button>
+        <div class="info">
+          <h3>Pierniczki serca 1</h3>
+          <p class="opis">zestaw serduszek z lukrem</p>
+          <p class="cena"><s>120 zł</s> <strong>60 zł</strong></p>
+          <button class="chce" data-kod="Pierniczki serca 1">Chcę ten</button><p class="hint">albo napisz: <b>Pierniczki serca 1</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/pierniczki-serca-2.jpg" aria-label="Powiększ zdjęcie: Pierniczki serca 2">
+          <img src="img/pierniczki-serca-2.jpg" alt="Pierniczki serca 2: ugryzione, z lukrem" loading="lazy">
+          <span class="nr">2</span>
+          
+        </button>
+        <div class="info">
+          <h3>Pierniczki serca 2</h3>
+          <p class="opis">ugryzione, z lukrem</p>
+          <p class="cena"><s>40 zł</s> <strong>25 zł</strong></p>
+          <button class="chce" data-kod="Pierniczki serca 2">Chcę ten</button><p class="hint">albo napisz: <b>Pierniczki serca 2</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/pierniczki-serca-3.jpg" aria-label="Powiększ zdjęcie: Pierniczki serca 3">
+          <img src="img/pierniczki-serca-3.jpg" alt="Pierniczki serca 3: ugryzione, bez lukru" loading="lazy">
+          <span class="nr">3</span>
+          
+        </button>
+        <div class="info">
+          <h3>Pierniczki serca 3</h3>
+          <p class="opis">ugryzione, bez lukru</p>
+          <p class="cena"><s>40 zł</s> <strong>25 zł</strong></p>
+          <button class="chce" data-kod="Pierniczki serca 3">Chcę ten</button><p class="hint">albo napisz: <b>Pierniczki serca 3</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/pierniczki-serca-4.jpg" aria-label="Powiększ zdjęcie: Pierniczki serca 4">
+          <img src="img/pierniczki-serca-4.jpg" alt="Pierniczki serca 4: mini, z lukrem i pomarańczą" loading="lazy">
+          <span class="nr">4</span>
+          
+        </button>
+        <div class="info">
+          <h3>Pierniczki serca 4</h3>
+          <p class="opis">mini, z lukrem i pomarańczą</p>
+          <p class="cena"><s>30 zł</s> <strong>15 zł</strong></p>
+          <button class="chce" data-kod="Pierniczki serca 4">Chcę ten</button><p class="hint">albo napisz: <b>Pierniczki serca 4</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/pierniczki-serca-5.jpg" aria-label="Powiększ zdjęcie: Pierniczki serca 5">
+          <img src="img/pierniczki-serca-5.jpg" alt="Pierniczki serca 5: mini, z lukrem i cytryną" loading="lazy">
+          <span class="nr">5</span>
+          
+        </button>
+        <div class="info">
+          <h3>Pierniczki serca 5</h3>
+          <p class="opis">mini, z lukrem i cytryną</p>
+          <p class="cena"><s>30 zł</s> <strong>15 zł</strong></p>
+          <button class="chce" data-kod="Pierniczki serca 5">Chcę ten</button><p class="hint">albo napisz: <b>Pierniczki serca 5</b></p>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section id="prezenty">
+      <h2>Prezenty <span class="od">od 15 zł</span></h2>
+      <div class="siatka">
+      <article class="karta">
+        <button class="foto" data-full="img/prezenty-1.jpg" aria-label="Powiększ zdjęcie: Prezenty 1">
+          <img src="img/prezenty-1.jpg" alt="Prezenty 1: duże, wiszące" loading="lazy">
+          <span class="nr">1</span>
+          
+        </button>
+        <div class="info">
+          <h3>Prezenty 1</h3>
+          <p class="opis">duże, wiszące</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Prezenty 1">Chcę ten</button><p class="hint">albo napisz: <b>Prezenty 1</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/prezenty-2.jpg" aria-label="Powiększ zdjęcie: Prezenty 2">
+          <img src="img/prezenty-2.jpg" alt="Prezenty 2: mini, biały" loading="lazy">
+          <span class="nr">2</span>
+          
+        </button>
+        <div class="info">
+          <h3>Prezenty 2</h3>
+          <p class="opis">mini, biały</p>
+          <p class="cena"><s>30 zł</s> <strong>15 zł</strong></p>
+          <button class="chce" data-kod="Prezenty 2">Chcę ten</button><p class="hint">albo napisz: <b>Prezenty 2</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/prezenty-3.jpg" aria-label="Powiększ zdjęcie: Prezenty 3">
+          <img src="img/prezenty-3.jpg" alt="Prezenty 3: mini, z brokatem" loading="lazy">
+          <span class="nr">3</span>
+          
+        </button>
+        <div class="info">
+          <h3>Prezenty 3</h3>
+          <p class="opis">mini, z brokatem</p>
+          <p class="cena"><s>30 zł</s> <strong>15 zł</strong></p>
+          <button class="chce" data-kod="Prezenty 3">Chcę ten</button><p class="hint">albo napisz: <b>Prezenty 3</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/prezenty-4.jpg" aria-label="Powiększ zdjęcie: Prezenty 4">
+          <img src="img/prezenty-4.jpg" alt="Prezenty 4: mini, czerwony" loading="lazy">
+          <span class="nr">4</span>
+          
+        </button>
+        <div class="info">
+          <h3>Prezenty 4</h3>
+          <p class="opis">mini, czerwony</p>
+          <p class="cena"><s>30 zł</s> <strong>15 zł</strong></p>
+          <button class="chce" data-kod="Prezenty 4">Chcę ten</button><p class="hint">albo napisz: <b>Prezenty 4</b></p>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section id="sniezynki">
+      <h2>Śnieżynki <span class="od">25 zł</span></h2>
+      <div class="siatka">
+      <article class="karta">
+        <button class="foto" data-full="img/sniezynki-1.jpg" aria-label="Powiększ zdjęcie: Śnieżynki 1">
+          <img src="img/sniezynki-1.jpg" alt="Śnieżynki 1: z ornamentem i brokatem" loading="lazy">
+          <span class="nr">1</span>
+          
+        </button>
+        <div class="info">
+          <h3>Śnieżynki 1</h3>
+          <p class="opis">z ornamentem i brokatem</p>
+          <p class="cena"><s>50 zł</s> <strong>25 zł</strong></p>
+          <button class="chce" data-kod="Śnieżynki 1">Chcę ten</button><p class="hint">albo napisz: <b>Śnieżynki 1</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/sniezynki-2.jpg" aria-label="Powiększ zdjęcie: Śnieżynki 2">
+          <img src="img/sniezynki-2.jpg" alt="Śnieżynki 2: niebieskie z ornamentem" loading="lazy">
+          <span class="nr">2</span>
+          
+        </button>
+        <div class="info">
+          <h3>Śnieżynki 2</h3>
+          <p class="opis">niebieskie z ornamentem</p>
+          <p class="cena"><s>50 zł</s> <strong>25 zł</strong></p>
+          <button class="chce" data-kod="Śnieżynki 2">Chcę ten</button><p class="hint">albo napisz: <b>Śnieżynki 2</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/sniezynki-3.jpg" aria-label="Powiększ zdjęcie: Śnieżynki 3">
+          <img src="img/sniezynki-3.jpg" alt="Śnieżynki 3: ze złotym ornamentem" loading="lazy">
+          <span class="nr">3</span>
+          
+        </button>
+        <div class="info">
+          <h3>Śnieżynki 3</h3>
+          <p class="opis">ze złotym ornamentem</p>
+          <p class="cena"><s>50 zł</s> <strong>25 zł</strong></p>
+          <button class="chce" data-kod="Śnieżynki 3">Chcę ten</button><p class="hint">albo napisz: <b>Śnieżynki 3</b></p>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section id="welniane-sploty">
+      <h2>Wełniane sploty <span class="od">20 zł</span></h2>
+      <div class="siatka">
+      <article class="karta">
+        <button class="foto" data-full="img/welniane-sploty-1.jpg" aria-label="Powiększ zdjęcie: Wełniane sploty 1">
+          <img src="img/welniane-sploty-1.jpg" alt="Wełniane sploty 1: dzwonki, ceglane" loading="lazy">
+          <span class="nr">1</span>
+          
+        </button>
+        <div class="info">
+          <h3>Wełniane sploty 1</h3>
+          <p class="opis">dzwonki, ceglane</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Wełniane sploty 1">Chcę ten</button><p class="hint">albo napisz: <b>Wełniane sploty 1</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/welniane-sploty-2.jpg" aria-label="Powiększ zdjęcie: Wełniane sploty 2">
+          <img src="img/welniane-sploty-2.jpg" alt="Wełniane sploty 2: kółka, białe" loading="lazy">
+          <span class="nr">2</span>
+          
+        </button>
+        <div class="info">
+          <h3>Wełniane sploty 2</h3>
+          <p class="opis">kółka, białe</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Wełniane sploty 2">Chcę ten</button><p class="hint">albo napisz: <b>Wełniane sploty 2</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/welniane-sploty-3.jpg" aria-label="Powiększ zdjęcie: Wełniane sploty 3">
+          <img src="img/welniane-sploty-3.jpg" alt="Wełniane sploty 3: owale, białe" loading="lazy">
+          <span class="nr">3</span>
+          
+        </button>
+        <div class="info">
+          <h3>Wełniane sploty 3</h3>
+          <p class="opis">owale, białe</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Wełniane sploty 3">Chcę ten</button><p class="hint">albo napisz: <b>Wełniane sploty 3</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/welniane-sploty-4.jpg" aria-label="Powiększ zdjęcie: Wełniane sploty 4">
+          <img src="img/welniane-sploty-4.jpg" alt="Wełniane sploty 4: owale, białe (wersja 2)" loading="lazy">
+          <span class="nr">4</span>
+          
+        </button>
+        <div class="info">
+          <h3>Wełniane sploty 4</h3>
+          <p class="opis">owale, białe (wersja 2)</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Wełniane sploty 4">Chcę ten</button><p class="hint">albo napisz: <b>Wełniane sploty 4</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/welniane-sploty-5.jpg" aria-label="Powiększ zdjęcie: Wełniane sploty 5">
+          <img src="img/welniane-sploty-5.jpg" alt="Wełniane sploty 5: wiszące kółka, białe" loading="lazy">
+          <span class="nr">5</span>
+          
+        </button>
+        <div class="info">
+          <h3>Wełniane sploty 5</h3>
+          <p class="opis">wiszące kółka, białe</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Wełniane sploty 5">Chcę ten</button><p class="hint">albo napisz: <b>Wełniane sploty 5</b></p>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section id="zestaw-2-par-mini-sztyftow">
+      <h2>Zestaw 2 par mini sztyftów <span class="od">20 zł</span></h2>
+      <div class="siatka">
+      <article class="karta">
+        <button class="foto" data-full="img/zestaw-2-par-mini-sztyftow-1.jpg" aria-label="Powiększ zdjęcie: Zestaw 2 par mini sztyftów 1">
+          <img src="img/zestaw-2-par-mini-sztyftow-1.jpg" alt="Zestaw 2 par mini sztyftów 1: wianki i gwiazdki" loading="lazy">
+          <span class="nr">1</span>
+          
+        </button>
+        <div class="info">
+          <h3>Zestaw 2 par mini sztyftów 1</h3>
+          <p class="opis">wianki i gwiazdki</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Zestaw 2 par mini sztyftów 1">Chcę ten</button><p class="hint">albo napisz: <b>Zestaw 2 par mini sztyftów 1</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/zestaw-2-par-mini-sztyftow-2.jpg" aria-label="Powiększ zdjęcie: Zestaw 2 par mini sztyftów 2">
+          <img src="img/zestaw-2-par-mini-sztyftow-2.jpg" alt="Zestaw 2 par mini sztyftów 2: skarpety i renifery" loading="lazy">
+          <span class="nr">2</span>
+          
+        </button>
+        <div class="info">
+          <h3>Zestaw 2 par mini sztyftów 2</h3>
+          <p class="opis">skarpety i renifery</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Zestaw 2 par mini sztyftów 2">Chcę ten</button><p class="hint">albo napisz: <b>Zestaw 2 par mini sztyftów 2</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/zestaw-2-par-mini-sztyftow-3.jpg" aria-label="Powiększ zdjęcie: Zestaw 2 par mini sztyftów 3">
+          <img src="img/zestaw-2-par-mini-sztyftow-3.jpg" alt="Zestaw 2 par mini sztyftów 3: śnieżynki i choinki" loading="lazy">
+          <span class="nr">3</span>
+          
+        </button>
+        <div class="info">
+          <h3>Zestaw 2 par mini sztyftów 3</h3>
+          <p class="opis">śnieżynki i choinki</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Zestaw 2 par mini sztyftów 3">Chcę ten</button><p class="hint">albo napisz: <b>Zestaw 2 par mini sztyftów 3</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/zestaw-2-par-mini-sztyftow-4.jpg" aria-label="Powiększ zdjęcie: Zestaw 2 par mini sztyftów 4">
+          <img src="img/zestaw-2-par-mini-sztyftow-4.jpg" alt="Zestaw 2 par mini sztyftów 4: bałwanki i ludziki piernikowe" loading="lazy">
+          <span class="nr">4</span>
+          
+        </button>
+        <div class="info">
+          <h3>Zestaw 2 par mini sztyftów 4</h3>
+          <p class="opis">bałwanki i ludziki piernikowe</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Zestaw 2 par mini sztyftów 4">Chcę ten</button><p class="hint">albo napisz: <b>Zestaw 2 par mini sztyftów 4</b></p>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section id="zestaw-3-par-mini-sztyftow">
+      <h2>Zestaw 3 par mini sztyftów <span class="od">30 zł</span></h2>
+      <div class="siatka">
+      <article class="karta">
+        <button class="foto" data-full="img/zestaw-3-par-mini-sztyftow-1.jpg" aria-label="Powiększ zdjęcie: Zestaw 3 par mini sztyftów 1">
+          <img src="img/zestaw-3-par-mini-sztyftow-1.jpg" alt="Zestaw 3 par mini sztyftów 1: skarpety, bombki, bałwanki" loading="lazy">
+          <span class="nr">1</span>
+          
+        </button>
+        <div class="info">
+          <h3>Zestaw 3 par mini sztyftów 1</h3>
+          <p class="opis">skarpety, bombki, bałwanki</p>
+          <p class="cena"><s>50 zł</s> <strong>30 zł</strong></p>
+          <button class="chce" data-kod="Zestaw 3 par mini sztyftów 1">Chcę ten</button><p class="hint">albo napisz: <b>Zestaw 3 par mini sztyftów 1</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/zestaw-3-par-mini-sztyftow-2.jpg" aria-label="Powiększ zdjęcie: Zestaw 3 par mini sztyftów 2">
+          <img src="img/zestaw-3-par-mini-sztyftow-2.jpg" alt="Zestaw 3 par mini sztyftów 2: bałwanki, śnieżynki, choinki" loading="lazy">
+          <span class="nr">2</span>
+          
+        </button>
+        <div class="info">
+          <h3>Zestaw 3 par mini sztyftów 2</h3>
+          <p class="opis">bałwanki, śnieżynki, choinki</p>
+          <p class="cena"><s>50 zł</s> <strong>30 zł</strong></p>
+          <button class="chce" data-kod="Zestaw 3 par mini sztyftów 2">Chcę ten</button><p class="hint">albo napisz: <b>Zestaw 3 par mini sztyftów 2</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/zestaw-3-par-mini-sztyftow-3.jpg" aria-label="Powiększ zdjęcie: Zestaw 3 par mini sztyftów 3">
+          <img src="img/zestaw-3-par-mini-sztyftow-3.jpg" alt="Zestaw 3 par mini sztyftów 3: choinki, śnieżynki, rękawiczki" loading="lazy">
+          <span class="nr">3</span>
+          
+        </button>
+        <div class="info">
+          <h3>Zestaw 3 par mini sztyftów 3</h3>
+          <p class="opis">choinki, śnieżynki, rękawiczki</p>
+          <p class="cena"><s>50 zł</s> <strong>30 zł</strong></p>
+          <button class="chce" data-kod="Zestaw 3 par mini sztyftów 3">Chcę ten</button><p class="hint">albo napisz: <b>Zestaw 3 par mini sztyftów 3</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/zestaw-3-par-mini-sztyftow-4.jpg" aria-label="Powiększ zdjęcie: Zestaw 3 par mini sztyftów 4">
+          <img src="img/zestaw-3-par-mini-sztyftow-4.jpg" alt="Zestaw 3 par mini sztyftów 4: prezenty, choinki, ostrokrzew" loading="lazy">
+          <span class="nr">4</span>
+          
+        </button>
+        <div class="info">
+          <h3>Zestaw 3 par mini sztyftów 4</h3>
+          <p class="opis">prezenty, choinki, ostrokrzew</p>
+          <p class="cena"><s>50 zł</s> <strong>30 zł</strong></p>
+          <button class="chce" data-kod="Zestaw 3 par mini sztyftów 4">Chcę ten</button><p class="hint">albo napisz: <b>Zestaw 3 par mini sztyftów 4</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/zestaw-3-par-mini-sztyftow-5.jpg" aria-label="Powiększ zdjęcie: Zestaw 3 par mini sztyftów 5">
+          <img src="img/zestaw-3-par-mini-sztyftow-5.jpg" alt="Zestaw 3 par mini sztyftów 5: bałwanki, prezenty, śnieżynki" loading="lazy">
+          <span class="nr">5</span>
+          
+        </button>
+        <div class="info">
+          <h3>Zestaw 3 par mini sztyftów 5</h3>
+          <p class="opis">bałwanki, prezenty, śnieżynki</p>
+          <p class="cena"><s>50 zł</s> <strong>30 zł</strong></p>
+          <button class="chce" data-kod="Zestaw 3 par mini sztyftów 5">Chcę ten</button><p class="hint">albo napisz: <b>Zestaw 3 par mini sztyftów 5</b></p>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section id="czapka-i-rekawiczki">
+      <h2>Czapka i rękawiczki <span class="od">20 zł</span></h2>
+      <div class="siatka">
+      <article class="karta">
+        <button class="foto" data-full="img/czapka-i-rekawiczki-1.jpg" aria-label="Powiększ zdjęcie: Czapka i rękawiczki 1">
+          <img src="img/czapka-i-rekawiczki-1.jpg" alt="Czapka i rękawiczki 1: mikołajowe" loading="lazy">
+          <span class="nr">1</span>
+          
+        </button>
+        <div class="info">
+          <h3>Czapka i rękawiczki 1</h3>
+          <p class="opis">mikołajowe</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Czapka i rękawiczki 1">Chcę ten</button><p class="hint">albo napisz: <b>Czapka i rękawiczki 1</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/czapka-i-rekawiczki-2.jpg" aria-label="Powiększ zdjęcie: Czapka i rękawiczki 2">
+          <img src="img/czapka-i-rekawiczki-2.jpg" alt="Czapka i rękawiczki 2: czerwone z białym" loading="lazy">
+          <span class="nr">2</span>
+          
+        </button>
+        <div class="info">
+          <h3>Czapka i rękawiczki 2</h3>
+          <p class="opis">czerwone z białym</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Czapka i rękawiczki 2">Chcę ten</button><p class="hint">albo napisz: <b>Czapka i rękawiczki 2</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/czapka-i-rekawiczki-3.jpg" aria-label="Powiększ zdjęcie: Czapka i rękawiczki 3">
+          <img src="img/czapka-i-rekawiczki-3.jpg" alt="Czapka i rękawiczki 3: białe z różowym" loading="lazy">
+          <span class="nr">3</span>
+          
+        </button>
+        <div class="info">
+          <h3>Czapka i rękawiczki 3</h3>
+          <p class="opis">białe z różowym</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Czapka i rękawiczki 3">Chcę ten</button><p class="hint">albo napisz: <b>Czapka i rękawiczki 3</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/czapka-i-rekawiczki-4.jpg" aria-label="Powiększ zdjęcie: Czapka i rękawiczki 4">
+          <img src="img/czapka-i-rekawiczki-4.jpg" alt="Czapka i rękawiczki 4: białe z błękitnym" loading="lazy">
+          <span class="nr">4</span>
+          
+        </button>
+        <div class="info">
+          <h3>Czapka i rękawiczki 4</h3>
+          <p class="opis">białe z błękitnym</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Czapka i rękawiczki 4">Chcę ten</button><p class="hint">albo napisz: <b>Czapka i rękawiczki 4</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/czapka-i-rekawiczki-5.jpg" aria-label="Powiększ zdjęcie: Czapka i rękawiczki 5">
+          <img src="img/czapka-i-rekawiczki-5.jpg" alt="Czapka i rękawiczki 5: czerwone" loading="lazy">
+          <span class="nr">5</span>
+          
+        </button>
+        <div class="info">
+          <h3>Czapka i rękawiczki 5</h3>
+          <p class="opis">czerwone</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Czapka i rękawiczki 5">Chcę ten</button><p class="hint">albo napisz: <b>Czapka i rękawiczki 5</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/czapka-i-rekawiczki-6.jpg" aria-label="Powiększ zdjęcie: Czapka i rękawiczki 6">
+          <img src="img/czapka-i-rekawiczki-6.jpg" alt="Czapka i rękawiczki 6: białe z fioletowym" loading="lazy">
+          <span class="nr">6</span>
+          
+        </button>
+        <div class="info">
+          <h3>Czapka i rękawiczki 6</h3>
+          <p class="opis">białe z fioletowym</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Czapka i rękawiczki 6">Chcę ten</button><p class="hint">albo napisz: <b>Czapka i rękawiczki 6</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/czapka-i-rekawiczki-7.jpg" aria-label="Powiększ zdjęcie: Czapka i rękawiczki 7">
+          <img src="img/czapka-i-rekawiczki-7.jpg" alt="Czapka i rękawiczki 7: białe ze złotym" loading="lazy">
+          <span class="nr">7</span>
+          
+        </button>
+        <div class="info">
+          <h3>Czapka i rękawiczki 7</h3>
+          <p class="opis">białe ze złotym</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Czapka i rękawiczki 7">Chcę ten</button><p class="hint">albo napisz: <b>Czapka i rękawiczki 7</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/czapka-i-rekawiczki-8.jpg" aria-label="Powiększ zdjęcie: Czapka i rękawiczki 8">
+          <img src="img/czapka-i-rekawiczki-8.jpg" alt="Czapka i rękawiczki 8: brązowe" loading="lazy">
+          <span class="nr">8</span>
+          
+        </button>
+        <div class="info">
+          <h3>Czapka i rękawiczki 8</h3>
+          <p class="opis">brązowe</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Czapka i rękawiczki 8">Chcę ten</button><p class="hint">albo napisz: <b>Czapka i rękawiczki 8</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/czapka-i-rekawiczki-9.jpg" aria-label="Powiększ zdjęcie: Czapka i rękawiczki 9">
+          <img src="img/czapka-i-rekawiczki-9.jpg" alt="Czapka i rękawiczki 9: białe z łososiowym" loading="lazy">
+          <span class="nr">9</span>
+          
+        </button>
+        <div class="info">
+          <h3>Czapka i rękawiczki 9</h3>
+          <p class="opis">białe z łososiowym</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Czapka i rękawiczki 9">Chcę ten</button><p class="hint">albo napisz: <b>Czapka i rękawiczki 9</b></p>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section id="swiateczne-postacie">
+      <h2>Świąteczne postacie <span class="od">od 15 zł</span></h2>
+      <div class="siatka">
+      <article class="karta">
+        <button class="foto" data-full="img/swiateczne-postacie-1.jpg" aria-label="Powiększ zdjęcie: Świąteczne postacie 1">
+          <img src="img/swiateczne-postacie-1.jpg" alt="Świąteczne postacie 1: mikołajowy strój" loading="lazy">
+          <span class="nr">1</span>
+          
+        </button>
+        <div class="info">
+          <h3>Świąteczne postacie 1</h3>
+          <p class="opis">mikołajowy strój</p>
+          <p class="cena"><s>50 zł</s> <strong>30 zł</strong></p>
+          <button class="chce" data-kod="Świąteczne postacie 1">Chcę ten</button><p class="hint">albo napisz: <b>Świąteczne postacie 1</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/swiateczne-postacie-2.jpg" aria-label="Powiększ zdjęcie: Świąteczne postacie 2">
+          <img src="img/swiateczne-postacie-2.jpg" alt="Świąteczne postacie 2: bałwanki" loading="lazy">
+          <span class="nr">2</span>
+          
+        </button>
+        <div class="info">
+          <h3>Świąteczne postacie 2</h3>
+          <p class="opis">bałwanki</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Świąteczne postacie 2">Chcę ten</button><p class="hint">albo napisz: <b>Świąteczne postacie 2</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/swiateczne-postacie-3.jpg" aria-label="Powiększ zdjęcie: Świąteczne postacie 3">
+          <img src="img/swiateczne-postacie-3.jpg" alt="Świąteczne postacie 3: miśki polarne" loading="lazy">
+          <span class="nr">3</span>
+          
+        </button>
+        <div class="info">
+          <h3>Świąteczne postacie 3</h3>
+          <p class="opis">miśki polarne</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Świąteczne postacie 3">Chcę ten</button><p class="hint">albo napisz: <b>Świąteczne postacie 3</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/swiateczne-postacie-4.jpg" aria-label="Powiększ zdjęcie: Świąteczne postacie 4">
+          <img src="img/swiateczne-postacie-4.jpg" alt="Świąteczne postacie 4: małe skrzaty" loading="lazy">
+          <span class="nr">4</span>
+          
+        </button>
+        <div class="info">
+          <h3>Świąteczne postacie 4</h3>
+          <p class="opis">małe skrzaty</p>
+          <p class="cena"><s>30 zł</s> <strong>15 zł</strong></p>
+          <button class="chce" data-kod="Świąteczne postacie 4">Chcę ten</button><p class="hint">albo napisz: <b>Świąteczne postacie 4</b></p>
+        </div>
+      </article>
+      <article class="karta">
+        <button class="foto" data-full="img/swiateczne-postacie-5.jpg" aria-label="Powiększ zdjęcie: Świąteczne postacie 5">
+          <img src="img/swiateczne-postacie-5.jpg" alt="Świąteczne postacie 5: wiszące wieńce" loading="lazy">
+          <span class="nr">5</span>
+          
+        </button>
+        <div class="info">
+          <h3>Świąteczne postacie 5</h3>
+          <p class="opis">wiszące wieńce</p>
+          <p class="cena"><s>40 zł</s> <strong>20 zł</strong></p>
+          <button class="chce" data-kod="Świąteczne postacie 5">Chcę ten</button><p class="hint">albo napisz: <b>Świąteczne postacie 5</b></p>
+        </div>
+      </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Pytania? Napisz do mnie na Instagramie: <a href="https://ig.me/m/ladyinred_bizuteria">@ladyinred_bizuteria</a><br>
+    Dziękuję, że wspierasz rękodzieło ❤
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="lb" aria-hidden="true"><img alt=""></div>
+
+<script>
+  const IG = "https://ig.me/m/ladyinred_bizuteria";
+  const toast = document.getElementById("toast");
+  function pokaz(t, ms) {
+    toast.innerHTML = t; toast.classList.add("on");
+    clearTimeout(pokaz.t); pokaz.t = setTimeout(() => toast.classList.remove("on"), ms || 2600);
+  }
+  function kopiujStaro(txt) {
+    const ta = document.createElement("textarea");
+    ta.value = txt; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length);
+    let ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta); return ok;
+  }
+  async function kopiuj(txt) {
+    try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(txt); return true; } } catch (e) {}
+    return kopiujStaro(txt);
+  }
+  document.addEventListener("click", async (ev) => {
+    const b = ev.target.closest(".chce");
+    if (b) {
+      const kod = b.dataset.kod;
+      const ok = await kopiuj(kod);
+      pokaz(ok ? "Skopiowano: <b>" + kod + "</b><br>Wklej w wiadomości i wyślij 💌"
+               : "Napisz w wiadomości: <b>" + kod + "</b>", 3500);
+      setTimeout(() => { window.location.href = IG; }, 1100);
+      return;
+    }
+    const f = ev.target.closest(".foto");
+    if (f) { const lb = document.getElementById("lb"); lb.querySelector("img").src = f.dataset.full; lb.classList.add("on"); return; }
+    if (ev.target.closest("#lb")) document.getElementById("lb").classList.remove("on");
+  });
+</script>
+</body>
+</html>
